@@ -1,0 +1,217 @@
+/* ====== Background dengan animasi warna ====== */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(270deg, #6dd5ed, #2193b0, #f7797d);
+    background-size: 600% 600%;
+    animation: gradientShift 12s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  
+  /* Animasi perpindahan warna */
+  @keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  
+  /* Pola titik di atas background */
+  .pattern {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: patternMove 10s linear infinite;
+  }
+  
+  @keyframes patternMove {
+    from {background-position: 0 0;}
+    to {background-position: 40px 40px;}
+  }
+  
+  /* Ikon dekorasi */
+  .icon {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    opacity: 0.3;
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+  }
+  
+  /* ====== Kotak utama ====== */
+  .quiz-box {
+    position: relative;
+    background: rgba(255,255,255,0.9);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    text-align: center;
+    width: 420px;
+  }
+  
+  .hidden { display: none; }
+  
+  /* ====== Judul ====== */
+  h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 28px;
+    color: #0072ff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+  }
+  
+  /* ====== Input Nama ====== */
+  #playerName {
+    width: 80%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #0072ff;
+    font-size: 15px;
+    margin-bottom: 15px;
+    outline: none;
+  }
+  
+  /* ====== Tombol ====== */
+  #startBtn,
+  #restartBtn {
+    margin-top: 20px;
+    background: #0072ff;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+  
+  #startBtn:hover,
+  #restartBtn:hover {
+    background: #0057c2;
+    transform: scale(1.05);
+  }
+  
+  /* ====== Soal ====== */
+  #question {
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  
+  /* ====== Grid 2×2 untuk opsi jawaban ====== */
+  .grid-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  
+  /* ====== Tombol Opsi ====== */
+  .option {
+    background: #fff;
+    border: 2px solid #0072ff;
+    color: #0072ff;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    min-height: 55px;
+  }
+  
+  .option:hover {
+    background: #0072ff;
+    color: white;
+    transform: scale(1.05);
+  }
+  
+  /* ====== Hasil dan leaderboard ====== */
+  #result {
+    margin-top: 24px;
+    padding: 20px;
+    background: linear-gradient(145deg, #ffffff, #f0f7ff);
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    animation: fadeIn 0.8s ease forwards;
+    font-size: 18px;
+    color: #333;
+  }
+  
+  #result h3 {
+    text-align: center;
+    font-size: 22px;
+    color: #0072ff;
+    margin-bottom: 14px;
+  }
+  
+  /* Daftar skor */
+  #result ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  #result li {
+    background: #fff;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+  }
+  
+  #result li:hover {
+    transform: translateX(4px);
+  }
+  
+  /* Animasi muncul */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+  
+  /* Animasi judul */
+  .bounce {
+    animation: bounce 2s infinite;
+  }
+  
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  
+  /* Tombol ulangi dengan gradient */
+  #restartBtn {
+    margin-top: 20px;
+    background: linear-gradient(90deg, #0072ff, #00c6ff);
+    color: #fff;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  #restartBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+  
